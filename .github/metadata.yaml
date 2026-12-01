@@ -1,0 +1,8 @@
+description: "Foundation-free descriptor vocabulary for an interval's endpoints: bound, boundary, and endpoint position."
+topics:
+  - primitives
+  - interval
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
