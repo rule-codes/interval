@@ -26,10 +26,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/index", branch: "main"),
         .package(url: "https://github.com/rule-codes/finite", branch: "main"),
         .package(url: "https://github.com/rule-codes/pair", branch: "main"),
-        .package(
-            url: "https://github.com/rule-codes/advancement",
-            branch: "main"
-        ),
+        .package(url: "https://github.com/rule-codes/addition", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/cardinal",
             branch: "main"
@@ -59,7 +56,7 @@ let package = Package(
                 .product(name: "Index", package: "index"),
                 .product(name: "Finite", package: "finite"),
                 .product(name: "Pair", package: "pair"),
-                .product(name: "Advancement", package: "advancement"),
+                .product(name: "Advancement", package: "addition"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Subtraction", package: "subtraction"),
                 .product(name: "Ordinal", package: "ordinal"),
