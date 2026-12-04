@@ -90,3 +90,9 @@ extension Interval.Unit {
         lhs = lhs * rhs
     }
 }
+
+@available(*, deprecated, renamed: "Interval.Unit")
+public typealias Opacity<Scalar: BinaryFloatingPoint> = Interval.Unit<Scalar>
+
+@available(*, deprecated, renamed: "Interval.Unit")
+public typealias Alpha<Scalar: BinaryFloatingPoint> = Interval.Unit<Scalar>
