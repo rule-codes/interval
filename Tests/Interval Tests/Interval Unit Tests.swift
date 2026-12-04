@@ -81,17 +81,3 @@ extension `Interval Unit Tests` {
         }
     }
 }
-
-extension `Interval Unit Tests` {
-    @Suite
-    struct `Graphics aliases reuse the unit interval` {
-
-        @Test
-        func `Opacity and Alpha alias the unit interval`() {
-            let opacity: Opacity<Double> = 0.5
-            let alpha: Alpha<Double> = 0.5
-            #expect(opacity == alpha)
-            #expect(opacity.underlying == 0.5)
-        }
-    }
-}

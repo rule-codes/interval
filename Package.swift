@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Interval", targets: ["Interval"]),
-
-        .library(name: "Interval Foundation Integration", targets: ["Interval Foundation Integration"]),
-        .library(name: "Interval Test Support", targets: ["Interval Test Support"]),
+        .library(name: "Interval", targets: ["Interval"])
     ],
     traits: [
         .trait(name: "Finite", description: "Finite integration"),
@@ -63,21 +60,6 @@ let package = Package(
             ],
             path: "Sources/Interval"
         ),
-
-        .target(
-            name: "Interval Foundation Integration",
-            dependencies: [
-                .target(name: "Interval")
-            ],
-            path: "Sources/Interval Foundation Integration"
-        ),
-        .target(
-            name: "Interval Test Support",
-            dependencies: [
-                .target(name: "Interval")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Interval Tests",
             dependencies: [
@@ -86,7 +68,6 @@ let package = Package(
                 .product(name: "Difference", package: "difference"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Tagged", package: "tagged"),
-                .target(name: "Interval Test Support"),
             ],
             path: "Tests/Interval Tests"
         ),
@@ -94,7 +75,6 @@ let package = Package(
             name: "Interval Finite Tests",
             dependencies: [
                 .target(name: "Interval"),
-                .target(name: "Interval Test Support"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Finite", package: "finite"),
                 .product(name: "Index", package: "index"),
