@@ -53,7 +53,7 @@ let package = Package(
                 .product(name: "Index", package: "index"),
                 .product(name: "Finite", package: "finite"),
                 .product(name: "Pair", package: "pair"),
-                .product(name: "Advancement", package: "addition"),
+                .product(name: "Addition", package: "addition"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Subtraction", package: "subtraction"),
                 .product(name: "Ordinal", package: "ordinal"),

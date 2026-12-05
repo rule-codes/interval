@@ -1,4 +1,4 @@
-internal import Advancement
+internal import Addition
 internal import Cardinal
 internal import Carrier
 import Ordinal

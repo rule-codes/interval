@@ -1,4 +1,4 @@
-internal import Advancement
+internal import Addition
 internal import Cardinal
 internal import Carrier
 public import Ordinal
@@ -19,7 +19,7 @@ extension Interval {
         public init(start: Position, count: Position.Count) throws(Error) {
             let end: UInt
             do {
-                end = try Advancement.exact(
+                end = try Addition.Advancement.exact(
                     start.ordinal.rawValue,
                     by: count.cardinal.rawValue
                 )
@@ -105,7 +105,7 @@ extension Interval.Discrete {
         let span = Subtraction.reporting(end.ordinal.rawValue, start.ordinal.rawValue).value
         let translatedEnd: UInt
         do {
-            translatedEnd = try Advancement.exact(
+            translatedEnd = try Addition.Advancement.exact(
                 translatedStart.ordinal.rawValue,
                 by: span
             )
