@@ -66,7 +66,7 @@
                     let value = Sentinel()
                     first = value
                     let bound: Interval.Bound.Value<Payload> = Pair(.lower, Payload(sentinel: value))
-                    let mapped = bound.map(second: { (payload: consuming Payload) in 1 })
+                    let mapped = bound.map(second: { (_: consuming Payload) in 1 })
                     #expect(mapped.first == .lower)
                     #expect(mapped.second == 1)
                 }
@@ -74,7 +74,7 @@
                     let value = Sentinel()
                     second = value
                     let boundary: Interval.Boundary.Value<Payload> = Pair(.closed, Payload(sentinel: value))
-                    let mapped = boundary.map(second: { (payload: consuming Payload) in 2 })
+                    let mapped = boundary.map(second: { (_: consuming Payload) in 2 })
                     #expect(mapped.first == .closed)
                     #expect(mapped.second == 2)
                 }
@@ -82,7 +82,7 @@
                     let value = Sentinel()
                     third = value
                     let endpoint: Interval.Endpoint.Value<Payload> = Pair(.end, Payload(sentinel: value))
-                    let mapped = endpoint.map(second: { (payload: consuming Payload) in 3 })
+                    let mapped = endpoint.map(second: { (_: consuming Payload) in 3 })
                     #expect(mapped.first == .end)
                     #expect(mapped.second == 3)
                 }

@@ -36,7 +36,7 @@ extension `Interval Unit Invariants Tests` {
         @Test
         func `Every binary sixteen value follows the same checked and clamping contracts`() {
             var violations: [UInt16] = []
-            (UInt16.min...UInt16.max).forEach { bits in
+            for bits in UInt16.min...UInt16.max {
                 let scalar = Float16(bitPattern: bits)
                 let accepted = scalar.isFinite && scalar >= 0 && scalar <= 1
                 let checked = Interval.Unit<Float16>(scalar)
@@ -59,8 +59,8 @@ extension `Interval Unit Invariants Tests` {
         @Test
         func `Every valid binary sixteen value remains bounded under interval operations`() {
             var violations: [UInt16] = []
-            (UInt16.min...UInt16.max).forEach { bits in
-                guard let unit = Interval.Unit<Float16>(Float16(bitPattern: bits)) else { return }
+            for bits in UInt16.min...UInt16.max {
+                guard let unit = Interval.Unit<Float16>(Float16(bitPattern: bits)) else { continue }
                 let results = [
                     unit.complement,
                     unit * unit,
