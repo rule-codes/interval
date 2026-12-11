@@ -17,22 +17,19 @@ extension Interval {
         }
 
         public init(start: Position, count: Position.Count) throws(Error) {
-            let end: UInt
+            let end: Position
             do {
-                end = try Addition.Advancement.exact(
-                    start.ordinal.rawValue,
-                    by: count.cardinal.rawValue
-                )
+                end = try start.advance.exact(by: count)
             } catch {
                 throw .overflow
             }
 
             self.start = start
-            self.end = Position(Ordinal(end))
+            self.end = end
         }
 
         public init(start: Position, end: Position) throws(Error) {
-            guard start.ordinal.rawValue <= end.ordinal.rawValue else {
+            guard start.ordinal <= end.ordinal else {
                 throw .reversed
             }
 
@@ -52,16 +49,15 @@ extension Interval.Discrete: Swift::Sendable where Position: Swift::Sendable {}
 extension Interval.Discrete: Swift::Equatable {
 
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.start.ordinal.rawValue == rhs.start.ordinal.rawValue
-            && lhs.end.ordinal.rawValue == rhs.end.ordinal.rawValue
+        lhs.start.ordinal == rhs.start.ordinal && lhs.end.ordinal == rhs.end.ordinal
     }
 }
 
 extension Interval.Discrete: Swift::Hashable {
 
     public func hash(into hasher: inout Hasher) {
-        hasher.combine(start.ordinal.rawValue)
-        hasher.combine(end.ordinal.rawValue)
+        hasher.combine(start.ordinal)
+        hasher.combine(end.ordinal)
     }
 }
 
@@ -82,40 +78,33 @@ extension Interval.Discrete where Position: Comparable {
 
 extension Interval.Discrete {
     public var count: Position.Count {
-        Position.Count(
-            Cardinal(
-                Subtraction.reporting(end.ordinal.rawValue, start.ordinal.rawValue).value
-            )
-        )
+        start.distance.unchecked(to: end)
     }
 
     public var isEmpty: Bool {
-        start.ordinal.rawValue == end.ordinal.rawValue
+        start.ordinal == end.ordinal
     }
 
     public func contains(_ position: Position) -> Bool {
-        let value = position.ordinal.rawValue
-        return value >= start.ordinal.rawValue && value < end.ordinal.rawValue
+        let value = position.ordinal
+        return value >= start.ordinal && value < end.ordinal
     }
 
     public func translated(
         by offset: consuming Position.Offset
     ) throws(Ordinal.Error) -> Self {
         let translatedStart = try start + offset
-        let span = Subtraction.reporting(end.ordinal.rawValue, start.ordinal.rawValue).value
-        let translatedEnd: UInt
+        let span = start.distance.unchecked(to: end)
+        let translatedEnd: Position
         do {
-            translatedEnd = try Addition.Advancement.exact(
-                translatedStart.ordinal.rawValue,
-                by: span
-            )
+            translatedEnd = try translatedStart.advance.exact(by: span)
         } catch {
             throw .overflow
         }
 
         return Self(
             validatedStart: translatedStart,
-            end: Position(Ordinal(translatedEnd))
+            end: translatedEnd
         )
     }
 }
