@@ -1,3 +1,7 @@
+#if Pair
+    public import Pair
+#endif
+
 extension Interval {
 
     public enum Endpoint: Sendable, Hashable, CaseIterable {
@@ -44,4 +48,11 @@ extension Interval.Endpoint {
 
 #if !hasFeature(Embedded)
     extension Interval.Endpoint: Swift::Codable {}
+#endif
+
+#if Pair
+    extension Interval.Endpoint {
+
+        public typealias Value<Payload: ~Copyable & ~Escapable> = Pair<Interval.Endpoint, Payload>
+    }
 #endif

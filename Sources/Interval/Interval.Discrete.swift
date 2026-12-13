@@ -11,11 +11,6 @@ extension Interval {
 
         public let end: Position
 
-        public enum Error: Swift::Error, Hashable, Sendable {
-            case reversed
-            case overflow
-        }
-
         public init(start: Position, count: Position.Count) throws(Error) {
             let end: Position
             do {

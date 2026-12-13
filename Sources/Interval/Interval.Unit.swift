@@ -89,12 +89,6 @@ extension Interval.Unit {
     }
 }
 
-@available(*, deprecated, renamed: "Interval.Unit")
-public typealias Opacity<Scalar: BinaryFloatingPoint> = Interval.Unit<Scalar>
-
-@available(*, deprecated, renamed: "Interval.Unit")
-public typealias Alpha<Scalar: BinaryFloatingPoint> = Interval.Unit<Scalar>
-
 #if !hasFeature(Embedded)
     extension Interval.Unit: Swift::Codable where Scalar: Swift::Codable {
 

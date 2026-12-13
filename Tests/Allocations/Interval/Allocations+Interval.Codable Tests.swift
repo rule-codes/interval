@@ -4,7 +4,7 @@
     import Interval
     import Testing
 
-    struct CountedPosition: Ordinal.`Protocol`, Codable {
+    struct `Counted Position`: Ordinal.`Protocol`, Codable {
         typealias Domain = Never
         typealias Count = Cardinal
         typealias Offset = Difference
@@ -30,18 +30,18 @@
         @Test
         func `Interval Discrete encode by hand`() throws {
             let encoder = JSONEncoder()
-            let interval = try Interval.Discrete(start: CountedPosition(Ordinal(5)), end: CountedPosition(Ordinal(8)))
+            let interval = try Interval.Discrete(start: `Counted Position`(Ordinal(5)), end: `Counted Position`(Ordinal(8)))
             Self.record("Interval.Discrete.encode(to:)", expected: 10) {
-                Benchmark.consume(try? encoder.encode(interval))
+                do { Benchmark.consume(try encoder.encode(interval)) } catch { Benchmark.consume(0) }
             }
         }
 
         @Test
         func `Interval Discrete decode by hand`() throws {
             let decoder = JSONDecoder()
-            #expect(try decoder.decode(Interval.Discrete<CountedPosition>.self, from: Self.encodedDiscrete).end.ordinal == Ordinal(8))
+            #expect(try decoder.decode(Interval.Discrete<`Counted Position`>.self, from: Self.encodedDiscrete).end.ordinal == Ordinal(8))
             Self.record("Interval.Discrete.init(from:)", expected: 14) {
-                Benchmark.consume(try? decoder.decode(Interval.Discrete<CountedPosition>.self, from: Self.encodedDiscrete))
+                do { Benchmark.consume(try decoder.decode(Interval.Discrete<`Counted Position`>.self, from: Self.encodedDiscrete)) } catch { Benchmark.consume(0) }
             }
         }
 
@@ -49,7 +49,7 @@
         func `Interval Unit encode by hand`() {
             let encoder = JSONEncoder()
             Self.record("Interval.Unit.encode(to:)", expected: 9) {
-                Benchmark.consume(try? encoder.encode([Interval.Unit<Double>.half]))
+                do { Benchmark.consume(try encoder.encode([Interval.Unit<Double>.half])) } catch { Benchmark.consume(0) }
             }
         }
 
@@ -58,7 +58,7 @@
             let decoder = JSONDecoder()
             #expect(try decoder.decode([Interval.Unit<Double>].self, from: Self.encodedUnit).count == 1)
             Self.record("Interval.Unit.init(from:)", expected: 12) {
-                Benchmark.consume(try? decoder.decode([Interval.Unit<Double>].self, from: Self.encodedUnit))
+                do { Benchmark.consume(try decoder.decode([Interval.Unit<Double>].self, from: Self.encodedUnit)) } catch { Benchmark.consume(0) }
             }
         }
     }

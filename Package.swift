@@ -66,22 +66,12 @@ let package = Package(
                 .target(name: "Interval"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Difference", package: "difference"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Tagged", package: "tagged"),
-            ],
-            path: "Tests/Interval Tests"
-        ),
-        .testTarget(
-            name: "Interval Finite Tests",
-            dependencies: [
-                .target(name: "Interval"),
-                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Finite", package: "finite"),
                 .product(name: "Index", package: "index"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Tagged", package: "tagged"),
             ],
-            path: "Tests/Interval Finite Tests"
+            path: "Tests/Interval Tests"
         ),
     ],
     swiftLanguageModes: [.v6]
