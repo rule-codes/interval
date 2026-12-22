@@ -30,21 +30,7 @@ extension Interval.Boundary {
     }
 
     @inlinable
-    public static prefix func ! (value: Interval.Boundary) -> Interval.Boundary {
-        value.opposite
-    }
-
-    @inlinable
     public var toggled: Interval.Boundary { opposite }
-}
-
-extension Interval.Boundary {
-
-    @inlinable
-    public var isInclusive: Bool { self == .closed }
-
-    @inlinable
-    public var isExclusive: Bool { self == .open }
 }
 
 #if !hasFeature(Embedded)

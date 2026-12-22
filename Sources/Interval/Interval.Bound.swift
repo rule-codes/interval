@@ -26,22 +26,6 @@ extension Interval.Bound {
     public var opposite: Interval.Bound {
         Self.opposite(of: self)
     }
-
-    @inlinable
-    public static prefix func ! (value: Interval.Bound) -> Interval.Bound {
-        value.opposite
-    }
-}
-
-extension Interval.Bound {
-
-    public static var min: Interval.Bound { .lower }
-
-    public static var max: Interval.Bound { .upper }
-
-    public static var left: Interval.Bound { .lower }
-
-    public static var right: Interval.Bound { .upper }
 }
 
 #if !hasFeature(Embedded)

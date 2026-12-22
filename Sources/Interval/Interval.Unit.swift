@@ -15,8 +15,7 @@ extension Interval {
             _unchecked: Void,
             _ value: Scalar
         ) {
-            precondition(value.isFinite, "Interval.Unit requires finite values")
-            precondition(value >= 0 && value <= 1, "Interval.Unit requires value in [0, 1]")
+            precondition(value >= 0 && value <= 1)
             self._storage = value
         }
 
@@ -138,10 +137,7 @@ where Scalar: Swift::ExpressibleByFloatLiteral {
     @inlinable
     public init(floatLiteral value: FloatLiteralType) {
         let scalar = Scalar(floatLiteral: value)
-        precondition(
-            scalar.isFinite && scalar >= 0 && scalar <= 1,
-            "Float literal must be finite and in [0, 1]"
-        )
+        precondition(scalar >= 0 && scalar <= 1)
 
         self._storage = scalar
     }
@@ -155,10 +151,7 @@ where Scalar: Swift::ExpressibleByIntegerLiteral {
     @inlinable
     public init(integerLiteral value: IntegerLiteralType) {
         let scalar = Scalar(integerLiteral: value)
-        precondition(
-            scalar >= 0 && scalar <= 1,
-            "Integer literal must be 0 or 1"
-        )
+        precondition(scalar >= 0 && scalar <= 1)
 
         self._storage = scalar
     }

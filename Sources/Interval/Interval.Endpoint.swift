@@ -28,22 +28,6 @@ extension Interval.Endpoint {
     public var opposite: Interval.Endpoint {
         Self.opposite(of: self)
     }
-
-    @inlinable
-    public static prefix func ! (value: Interval.Endpoint) -> Interval.Endpoint {
-        value.opposite
-    }
-}
-
-extension Interval.Endpoint {
-
-    public static var first: Interval.Endpoint { .start }
-
-    public static var last: Interval.Endpoint { .end }
-
-    public static var head: Interval.Endpoint { .start }
-
-    public static var tail: Interval.Endpoint { .end }
 }
 
 #if !hasFeature(Embedded)

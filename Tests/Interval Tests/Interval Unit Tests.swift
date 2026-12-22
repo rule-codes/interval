@@ -75,6 +75,15 @@ extension `Interval Unit Tests` {
         }
 
         @Test
+        func `the literals zero and one are the ends, and equal values hash as one`() {
+            let zero: Interval.Unit<Double> = 0
+            let one: Interval.Unit<Double> = 1
+            #expect(zero == .zero)
+            #expect(one == .one)
+            #expect(Set([zero, .zero, one]).count == 2)
+        }
+
+        @Test
         func `comparable orders by underlying value`() {
             #expect(Interval.Unit<Double>.zero < .half)
             #expect(Interval.Unit<Double>.half < .one)

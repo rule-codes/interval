@@ -63,11 +63,7 @@ extension Interval.Discrete where Position: Comparable {
     }
 
     public var range: Swift::Range<Position> {
-        precondition(
-            start <= end,
-            "Position Comparable order must agree with its ordinal order"
-        )
-        return start..<end
+        start..<end
     }
 }
 
