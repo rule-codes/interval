@@ -32,7 +32,7 @@ extension Interval {
             self.end = end
         }
 
-        private init(validatedStart start: Position, end: Position) {
+        internal init(validatedStart start: Position, end: Position) {
             self.start = start
             self.end = end
         }
@@ -97,5 +97,31 @@ extension Interval.Discrete {
             validatedStart: translatedStart,
             end: translatedEnd
         )
+    }
+}
+
+extension Interval.Discrete {
+
+    public func relation(to other: Self) -> Interval.Relation? {
+        Interval.Relation(
+            start.ordinal..<end.ordinal,
+            other.start.ordinal..<other.end.ordinal
+        )
+    }
+
+    public func intersection(_ other: Self) -> Self? {
+        let lower = start.ordinal < other.start.ordinal ? other.start : start
+        let upper = other.end.ordinal < end.ordinal ? other.end : end
+
+        guard lower.ordinal < upper.ordinal else { return nil }
+        return Self(validatedStart: lower, end: upper)
+    }
+
+    public func gap(to other: Self) -> Self? {
+        switch relation(to: other) {
+        case .before: Self(validatedStart: end, end: other.start)
+        case .after: Self(validatedStart: other.end, end: start)
+        default: nil
+        }
     }
 }
