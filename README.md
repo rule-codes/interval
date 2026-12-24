@@ -2,8 +2,6 @@
 
 Use this package when you need a validated interval value instead of a pair of loose numbers.
 
-`Interval.Relation` says how one half-open interval stands to another, for `Interval.Discrete` and for a `Range` of any `Comparable` bound. An empty interval has no relation, no intersection and no gap: each of the three is `nil`.
-
 Class: atom.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
