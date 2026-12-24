@@ -75,13 +75,21 @@ extension Interval.Relation {
     }
 
     public func composed(with next: Self) -> Set<Self> {
-        let intervals = (0..<5).flatMap { lower in (lower + 1..<6).map { lower..<$0 } }
-        var relations: Set<Self> = []
+        var intervals = InlineArray<15, Swift::Range<Int>>(repeating: 0..<1)
+        var index = 0
+        for lower in 0..<5 {
+            for upper in lower + 1..<6 {
+                intervals[index] = lower..<upper
+                index += 1
+            }
+        }
 
-        for b in intervals {
-            for a in intervals where Self(a, b) == self {
-                for c in intervals where Self(b, c) == next {
-                    if let relation = Self(a, c) {
+        var relations = Set<Self>(minimumCapacity: 13)
+        for second in intervals.indices {
+            let b = intervals[second]
+            for first in intervals.indices where Self(intervals[first], b) == self {
+                for third in intervals.indices where Self(b, intervals[third]) == next {
+                    if let relation = Self(intervals[first], intervals[third]) {
                         relations.insert(relation)
                     }
                 }
