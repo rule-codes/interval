@@ -50,9 +50,9 @@ let package = Package(
             name: "Interval",
             dependencies: [
                 .product(name: "Tagged", package: "tagged"),
-                .product(name: "Index", package: "index"),
-                .product(name: "Finite", package: "finite"),
-                .product(name: "Pair", package: "pair"),
+                .product(name: "Index", package: "index", condition: .when(traits: ["Finite"])),
+                .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
+                .product(name: "Pair", package: "pair", condition: .when(traits: ["Pair"])),
                 .product(name: "Addition", package: "addition"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Subtraction", package: "subtraction"),
