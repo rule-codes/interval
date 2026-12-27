@@ -8,15 +8,6 @@ extension `Interval Unit Invariants Tests` {
     @Suite
     struct `Unit interval construction preserves its finite bounds` {
         @Test(.timeLimit(.minutes(1)), arguments: [-Double.infinity, -1, -Double.leastNonzeroMagnitude, Double(1).nextUp, Double.infinity, Double.nan].map(\.bitPattern))
-        func `Unchecked construction rejects values outside its precondition`(bits: UInt64) async {
-            await #expect(processExitsWith: .failure) { [bits = bits as UInt64] in
-                let value = Double(bitPattern: bits)
-                let unit = Interval.Unit<Double>(_unchecked: (), value)
-                _ = unit.underlying
-            }
-        }
-
-        @Test(.timeLimit(.minutes(1)), arguments: [-Double.infinity, -1, -Double.leastNonzeroMagnitude, Double(1).nextUp, Double.infinity, Double.nan].map(\.bitPattern))
         func `Float literal construction rejects invalid values instead of clamping`(bits: UInt64) async {
             await #expect(processExitsWith: .failure) { [bits = bits as UInt64] in
                 let value = Double(bitPattern: bits)
@@ -92,7 +83,6 @@ extension `Interval Unit Invariants Tests` {
         @Test(arguments: [-0.0, 0.0, Double.leastNonzeroMagnitude, 0.25, 0.5, Double(1).nextDown, 1.0])
         func `Valid construction and single value coding preserve scalar values`(scalar: Double) throws {
             let checked = try #require(Interval.Unit<Double>(scalar))
-            #expect(Interval.Unit<Double>(_unchecked: (), scalar) == checked)
             #expect(Interval.Unit<Double>(floatLiteral: scalar) == checked)
             let encoded = try JSONEncoder().encode(checked)
             #expect(try JSONDecoder().decode(Double.self, from: encoded) == scalar)

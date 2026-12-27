@@ -11,6 +11,7 @@ extension Interval {
 
         public let end: Position
 
+        @inlinable
         public init(start: Position, count: Position.Count) throws(Error) {
             let end: Position
             do {
@@ -19,10 +20,10 @@ extension Interval {
                 throw .overflow
             }
 
-            self.start = start
-            self.end = end
+            try self.init(start: start, end: end)
         }
 
+        @inlinable
         public init(start: Position, end: Position) throws(Error) {
             guard start.ordinal <= end.ordinal else {
                 throw .reversed
@@ -32,7 +33,10 @@ extension Interval {
             self.end = end
         }
 
-        internal init(validatedStart start: Position, end: Position) {
+        @inlinable
+        internal init?(nonemptyFrom start: Position, to end: Position) {
+            guard start.ordinal < end.ordinal else { return nil }
+
             self.start = start
             self.end = end
         }
@@ -58,69 +62,71 @@ extension Interval.Discrete: Swift::Hashable {
 
 extension Interval.Discrete where Position: Comparable {
 
+    @inlinable
     public init(_ range: Swift::Range<Position>) throws(Error) {
         try self.init(start: range.lowerBound, end: range.upperBound)
     }
 
+    @inlinable
     public var range: Swift::Range<Position> {
         start..<end
     }
 }
 
 extension Interval.Discrete {
+    @inlinable
     public var count: Position.Count {
         start.distance.unchecked(to: end)
     }
 
+    @inlinable
     public var isEmpty: Bool {
         start.ordinal == end.ordinal
     }
 
+    @inlinable
     public func contains(_ position: Position) -> Bool {
         let value = position.ordinal
         return value >= start.ordinal && value < end.ordinal
     }
 
+    @inlinable
     public func translated(
         by offset: consuming Position.Offset
     ) throws(Ordinal.Error) -> Self {
         let translatedStart = try start + offset
-        let span = start.distance.unchecked(to: end)
-        let translatedEnd: Position
         do {
-            translatedEnd = try translatedStart.advance.exact(by: span)
+            return try Self(start: translatedStart, count: count)
         } catch {
             throw .overflow
         }
-
-        return Self(
-            validatedStart: translatedStart,
-            end: translatedEnd
-        )
     }
 }
 
 extension Interval.Discrete {
 
+    @inlinable
     public func relation(to other: Self) -> Interval.Relation? {
         Interval.Relation(
-            start.ordinal..<end.ordinal,
-            other.start.ordinal..<other.end.ordinal
+            from: start.ordinal,
+            to: end.ordinal,
+            otherFrom: other.start.ordinal,
+            otherTo: other.end.ordinal
         )
     }
 
+    @inlinable
     public func intersection(_ other: Self) -> Self? {
         let lower = start.ordinal < other.start.ordinal ? other.start : start
         let upper = other.end.ordinal < end.ordinal ? other.end : end
-
-        guard lower.ordinal < upper.ordinal else { return nil }
-        return Self(validatedStart: lower, end: upper)
+        return Self(nonemptyFrom: lower, to: upper)
     }
 
+    @inlinable
     public func gap(to other: Self) -> Self? {
         switch relation(to: other) {
-        case .before: Self(validatedStart: end, end: other.start)
-        case .after: Self(validatedStart: other.end, end: start)
+        case .before: Self(nonemptyFrom: end, to: other.start)
+        case .after: Self(nonemptyFrom: other.end, to: start)
         default: nil
         }
     }

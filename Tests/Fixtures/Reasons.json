@@ -1,0 +1,30 @@
+[
+  {
+    "place": "Sources/Interval/Interval.Discrete.swift range range",
+    "digest": "1bef790803ecb066-a177be267b3e9ce2",
+    "claim": "safe",
+    "reason": "start and end are lets, and only init(start:end:) and init(nonemptyFrom:to:) write them, each after a guard that start.ordinal is not above end.ordinal; every other initializer ends in one of these. A Position is ordered by its ordinal, so start is never above end.",
+    "writer": 10059
+  },
+  {
+    "place": "Sources/Interval/Interval.Discrete.swift count call",
+    "digest": "5dfc0d0c3cfe14bd-a177be267b3e9ce2",
+    "claim": "safe",
+    "reason": "unchecked(to:) stops only when the ordinal of end is below that of start. start and end are lets, and only init(start:end:) and init(nonemptyFrom:to:) write them, each after a guard that start.ordinal is not above end.ordinal; every other initializer ends in one of these.",
+    "writer": 10059
+  },
+  {
+    "place": "Sources/Interval/Interval.Unit.swift init precondition",
+    "digest": "a4f52669ce85bdcc-edf28fbb08bed04d",
+    "claim": "precondition",
+    "reason": "ExpressibleByFloatLiteral fixes this initializer: it can neither throw nor return nothing, so a literal outside 0 to 1 stops the program. A value that is no literal goes through init(_:), which returns nil, or init(clamping:).",
+    "writer": 10059
+  },
+  {
+    "place": "Sources/Interval/Interval.Unit.swift init precondition",
+    "digest": "32815481739f326c-4034ae205da0530d",
+    "claim": "precondition",
+    "reason": "ExpressibleByIntegerLiteral fixes this initializer: it can neither throw nor return nothing, so a literal outside 0 to 1 stops the program. A value that is no literal goes through init(_:), which returns nil, or init(clamping:).",
+    "writer": 10059
+  }
+]

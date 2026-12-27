@@ -56,6 +56,9 @@ extension `Interval Unit Tests` {
             #expect(start.interpolated(to: end, at: .half).underlying == 0.5)
             #expect(start.interpolated(to: end, at: .zero) == start)
             #expect(start.interpolated(to: end, at: .one) == end)
+
+            let quarter: Interval.Unit<Double> = 0.25
+            #expect(quarter.interpolated(to: 0.75, at: quarter).underlying == 0.375)
         }
 
         @Test

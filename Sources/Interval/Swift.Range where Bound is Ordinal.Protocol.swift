@@ -6,7 +6,8 @@ internal import Subtraction
 
 extension Swift::Range where Bound: Ordinal.`Protocol` {
 
+    @inlinable
     public init(_ interval: Interval.Discrete<Bound>) {
-        self = interval.start..<interval.end
+        self = interval.range
     }
 }

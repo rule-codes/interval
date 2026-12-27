@@ -32,27 +32,41 @@ extension Interval {
 
 extension Interval.Relation {
 
+    @inlinable
     public init?<Bound: Comparable>(_ first: Swift::Range<Bound>, _ second: Swift::Range<Bound>) {
-        guard !first.isEmpty, !second.isEmpty else { return nil }
+        self.init(
+            from: first.lowerBound,
+            to: first.upperBound,
+            otherFrom: second.lowerBound,
+            otherTo: second.upperBound
+        )
+    }
 
-        if first.upperBound < second.lowerBound {
+    @inlinable
+    internal init?<Bound: Comparable>(
+        from start: Bound,
+        to end: Bound,
+        otherFrom otherStart: Bound,
+        otherTo otherEnd: Bound
+    ) {
+        guard start < end, otherStart < otherEnd else { return nil }
+
+        if end < otherStart {
             self = .before
-        } else if first.upperBound == second.lowerBound {
+        } else if end == otherStart {
             self = .meets
-        } else if second.upperBound < first.lowerBound {
+        } else if otherEnd < start {
             self = .after
-        } else if second.upperBound == first.lowerBound {
+        } else if otherEnd == start {
             self = .metBy
-        } else if first.lowerBound == second.lowerBound {
-            self =
-                first.upperBound == second.upperBound
-                ? .equal : first.upperBound < second.upperBound ? .starts : .startedBy
-        } else if first.upperBound == second.upperBound {
-            self = first.lowerBound < second.lowerBound ? .finishedBy : .finishes
-        } else if first.lowerBound < second.lowerBound {
-            self = first.upperBound < second.upperBound ? .overlaps : .contains
+        } else if start == otherStart {
+            self = end == otherEnd ? .equal : end < otherEnd ? .starts : .startedBy
+        } else if end == otherEnd {
+            self = start < otherStart ? .finishedBy : .finishes
+        } else if start < otherStart {
+            self = end < otherEnd ? .overlaps : .contains
         } else {
-            self = first.upperBound < second.upperBound ? .during : .overlappedBy
+            self = end < otherEnd ? .during : .overlappedBy
         }
     }
 
@@ -75,28 +89,27 @@ extension Interval.Relation {
     }
 
     public func composed(with next: Self) -> Set<Self> {
-        var intervals = InlineArray<15, Swift::Range<Int>>(repeating: 0..<1)
-        var index = 0
-        for lower in 0..<5 {
-            for upper in lower + 1..<6 {
-                intervals[index] = lower..<upper
-                index += 1
-            }
-        }
-
         var relations = Set<Self>(minimumCapacity: 13)
-        for second in intervals.indices {
-            let b = intervals[second]
-            for first in intervals.indices where Self(intervals[first], b) == self {
-                for third in intervals.indices where Self(b, intervals[third]) == next {
-                    if let relation = Self(intervals[first], intervals[third]) {
-                        relations.insert(relation)
-                    }
+        Self.forEachInterval { start, end in
+            Self.forEachInterval { firstStart, firstEnd in
+                guard Self(from: firstStart, to: firstEnd, otherFrom: start, otherTo: end) == self else { return }
+                Self.forEachInterval { thirdStart, thirdEnd in
+                    guard Self(from: start, to: end, otherFrom: thirdStart, otherTo: thirdEnd) == next,
+                        let relation = Self(from: firstStart, to: firstEnd, otherFrom: thirdStart, otherTo: thirdEnd)
+                    else { return }
+                    relations.insert(relation)
                 }
             }
         }
-
         return relations
+    }
+
+    private static func forEachInterval(_ body: (_ start: Int, _ end: Int) -> Void) {
+        for start in 0..<5 {
+            for end in start + 1..<6 {
+                body(start, end)
+            }
+        }
     }
 }
 

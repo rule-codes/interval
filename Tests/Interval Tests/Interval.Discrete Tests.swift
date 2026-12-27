@@ -76,6 +76,15 @@ extension `Interval.Discrete Tests` {
         }
 
         @Test
+        func `the widest interval counts every position before the greatest`() throws {
+            let interval = try Interval.Discrete(start: Ordinal(0), end: Ordinal(UInt.max))
+
+            #expect(interval.count == Cardinal(UInt.max))
+            #expect(interval.range == Ordinal(0)..<Ordinal(UInt.max))
+            #expect(try interval.translated(by: Difference(0)) == interval)
+        }
+
+        @Test
         func `nonempty interval beyond greatest position is rejected`() {
             #expect(throws: Interval.Discrete<Ordinal>.Error.overflow) {
                 try Interval.Discrete(start: Ordinal(UInt.max), count: Cardinal.one)

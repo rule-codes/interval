@@ -9,6 +9,7 @@ extension `Interval Boundary Tests` {
         @Test
         func `boundary toggles inclusion`() {
             #expect(Interval.Boundary.closed.toggled == .open)
+            #expect(Interval.Boundary.open.toggled == .closed)
         }
     }
 }

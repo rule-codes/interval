@@ -11,21 +11,13 @@ extension Interval {
         }
 
         @inlinable
-        public init(
-            _unchecked: Void,
-            _ value: Scalar
-        ) {
-            precondition(value >= 0 && value <= 1)
-            self._storage = value
+        public init(clamping value: Scalar) {
+            self._storage = min(value > 0 ? value : 0, 1)
         }
 
         @inlinable
-        public init(clamping value: Scalar) {
-            if value.isNaN {
-                self._storage = 0
-            } else {
-                self._storage = min(max(value, 0), 1)
-            }
+        internal init(bounded value: Scalar) {
+            self._storage = value
         }
     }
 }
@@ -49,28 +41,25 @@ extension Interval.Unit: Swift::Sendable where Scalar: Swift::Sendable {}
 extension Interval.Unit {
 
     @inlinable
-    public static var zero: Self { Self(_unchecked: (), 0) }
+    public static var zero: Self { Self(clamping: 0) }
 
     @inlinable
-    public static var one: Self { Self(_unchecked: (), 1) }
+    public static var one: Self { Self(clamping: 1) }
 
     @inlinable
-    public static var half: Self { Self(_unchecked: (), Scalar(0.5)) }
+    public static var half: Self { Self(clamping: Scalar(0.5)) }
 }
 
 extension Interval.Unit {
 
     @inlinable
     public var complement: Self {
-
-        Self(_unchecked: (), min(max(1 - _storage, 0), 1))
+        Self(bounded: Self.one._storage - _storage)
     }
 
     @inlinable
     public func interpolated(to other: Self, at t: Self) -> Self {
-
-        let result = _storage * (1 - t._storage) + other._storage * t._storage
-        return Self(_unchecked: (), min(max(result, 0), 1))
+        Self(clamping: _storage * t.complement._storage + other._storage * t._storage)
     }
 }
 
@@ -78,8 +67,7 @@ extension Interval.Unit {
 
     @inlinable
     public static func * (lhs: Self, rhs: Self) -> Self {
-
-        Self(_unchecked: (), min(max(lhs._storage * rhs._storage, 0), 1))
+        Self(bounded: lhs._storage * rhs._storage)
     }
 
     @inlinable
@@ -95,12 +83,9 @@ extension Interval.Unit {
             let container = try decoder.singleValueContainer()
             let value = try container.decode(Scalar.self)
             guard let unit = Self(value) else {
-                throw DecodingError.dataCorrupted(
-                    DecodingError.Context(
-                        codingPath: decoder.codingPath,
-                        debugDescription:
-                            "Value \(value) out of bounds for Interval.Unit (expected [0, 1])"
-                    )
+                throw DecodingError.dataCorruptedError(
+                    in: container,
+                    debugDescription: "Value \(value) out of bounds for Interval.Unit (expected [0, 1])"
                 )
             }
             self = unit

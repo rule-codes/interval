@@ -9,6 +9,7 @@ extension `Interval Bound Tests` {
         @Test
         func `bounds are opposites`() {
             #expect(Interval.Bound.lower.opposite == .upper)
+            #expect(Interval.Bound.upper.opposite == .lower)
         }
     }
 }
