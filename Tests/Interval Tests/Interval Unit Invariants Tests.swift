@@ -1,5 +1,6 @@
 import Foundation
 import Interval
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Interval Unit Invariants Tests` {}
@@ -7,7 +8,7 @@ enum `Interval Unit Invariants Tests` {}
 extension `Interval Unit Invariants Tests` {
     @Suite
     struct `Unit interval construction preserves its finite bounds` {
-        @Test(.timeLimit(.minutes(1)), arguments: [-Double.infinity, -1, -Double.leastNonzeroMagnitude, Double(1).nextUp, Double.infinity, Double.nan].map(\.bitPattern))
+        @Test(.hang, arguments: [-Double.infinity, -1, -Double.leastNonzeroMagnitude, Double(1).nextUp, Double.infinity, Double.nan].map(\.bitPattern))
         func `Float literal construction rejects invalid values instead of clamping`(bits: UInt64) async {
             await #expect(processExitsWith: .failure) { [bits = bits as UInt64] in
                 let value = Double(bitPattern: bits)
@@ -16,7 +17,7 @@ extension `Interval Unit Invariants Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)), arguments: [Int64(-1), 2, Int64.max])
+        @Test(.hang, arguments: [Int64(-1), 2, Int64.max])
         func `Integer literal construction rejects values other than zero and one`(value: Int64) async {
             await #expect(processExitsWith: .failure) { [value = value as Int64] in
                 let unit = Interval.Unit<Double>(integerLiteral: value)
