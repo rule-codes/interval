@@ -66,28 +66,28 @@ extension `Interval.Discrete Tests` {
         @Test
         func `empty interval is valid at the greatest position`() throws {
             let interval = try Interval.Discrete(
-                start: Ordinal(UInt.max),
+                start: Ordinal.max,
                 count: Cardinal.zero
             )
 
             #expect(interval.isEmpty)
-            #expect(interval.end == Ordinal(UInt.max))
-            #expect(!interval.contains(Ordinal(UInt.max)))
+            #expect(interval.end == Ordinal.max)
+            #expect(!interval.contains(Ordinal.max))
         }
 
         @Test
         func `the widest interval counts every position before the greatest`() throws {
-            let interval = try Interval.Discrete(start: Ordinal(0), end: Ordinal(UInt.max))
+            let interval = try Interval.Discrete(start: Ordinal(0), end: Ordinal.max)
 
-            #expect(interval.count == Cardinal(UInt.max))
-            #expect(interval.range == Ordinal(0)..<Ordinal(UInt.max))
+            #expect(interval.count == Cardinal.max)
+            #expect(interval.range == Ordinal(0)..<Ordinal.max)
             #expect(try interval.translated(by: Difference(0)) == interval)
         }
 
         @Test
         func `nonempty interval beyond greatest position is rejected`() {
             #expect(throws: Interval.Discrete<Ordinal>.Error.overflow) {
-                try Interval.Discrete(start: Ordinal(UInt.max), count: Cardinal.one)
+                try Interval.Discrete(start: Ordinal.max, count: Cardinal.one)
             }
         }
 
@@ -114,7 +114,7 @@ extension `Interval.Discrete Tests` {
         func `translation rejects exclusive endpoint overflow`() throws {
             let interval = try Interval.Discrete(
                 start: Ordinal(UInt.max - 2),
-                end: Ordinal(UInt.max)
+                end: Ordinal.max
             )
 
             #expect(throws: Ordinal.Error.overflow) {

@@ -12,13 +12,13 @@
     extension `Enumerable Tests`.Unit {
         @Test
         func `bound count is two`() {
-            #expect(Interval.Bound.count == Cardinal(UInt(2)))
+            #expect(Interval.Bound.count == Cardinal(2))
         }
 
         @Test
         func `bound ordinals are zero and one`() {
-            #expect(Interval.Bound.lower.ordinal == Ordinal(UInt(0)))
-            #expect(Interval.Bound.upper.ordinal == Ordinal(UInt(1)))
+            #expect(Interval.Bound.lower.ordinal == Ordinal(0))
+            #expect(Interval.Bound.upper.ordinal == Ordinal(1))
         }
 
         @Test
@@ -31,13 +31,13 @@
 
         @Test
         func `boundary count is two`() {
-            #expect(Interval.Boundary.count == Cardinal(UInt(2)))
+            #expect(Interval.Boundary.count == Cardinal(2))
         }
 
         @Test
         func `boundary ordinals are zero and one`() {
-            #expect(Interval.Boundary.closed.ordinal == Ordinal(UInt(0)))
-            #expect(Interval.Boundary.open.ordinal == Ordinal(UInt(1)))
+            #expect(Interval.Boundary.closed.ordinal == Ordinal(0))
+            #expect(Interval.Boundary.open.ordinal == Ordinal(1))
         }
 
         @Test
@@ -50,13 +50,13 @@
 
         @Test
         func `endpoint count is two`() {
-            #expect(Interval.Endpoint.count == Cardinal(UInt(2)))
+            #expect(Interval.Endpoint.count == Cardinal(2))
         }
 
         @Test
         func `endpoint ordinals are zero and one`() {
-            #expect(Interval.Endpoint.start.ordinal == Ordinal(UInt(0)))
-            #expect(Interval.Endpoint.end.ordinal == Ordinal(UInt(1)))
+            #expect(Interval.Endpoint.start.ordinal == Ordinal(0))
+            #expect(Interval.Endpoint.end.ordinal == Ordinal(1))
         }
 
         @Test
